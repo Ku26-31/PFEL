@@ -1,0 +1,8 @@
+{
+  "name": "KaggLearn — PFEL Learning Hub",
+  "description": "Data-dense e-learning workspace for course management, multi-media lessons, subreddit-style course discussions, and time-of-day presence analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

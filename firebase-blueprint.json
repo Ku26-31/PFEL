@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account document storing PII (email) and authoritative RBAC role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "bio": { "type": "string", "maxLength": 600 },
+        "headline": { "type": "string", "maxLength": 160 },
+        "department": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "bio", "headline", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "PII-free public actor profile displayed across courses, discussions, and instructor directories.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "bio": { "type": "string", "maxLength": 600 },
+        "headline": { "type": "string", "maxLength": 160 },
+        "department": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "bio", "headline", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Structured course catalog item with knowledge level and curriculum metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 280 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "All Levels"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "instructorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "maxLength": 100 },
+        "instructorTitle": { "type": "string", "maxLength": 120 },
+        "estimatedHours": { "type": "number" },
+        "lessonCount": { "type": "number" },
+        "enrolledCount": { "type": "number" },
+        "tags": { "type": "array" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "subtitle",
+        "description",
+        "level",
+        "category",
+        "instructorId",
+        "instructorName",
+        "estimatedHours",
+        "lessonCount",
+        "enrolledCount",
+        "tags",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Multi-media lesson containing markdown notes, media links, local uploaded attachments, and quick-check quiz items.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "order": { "type": "number" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "durationMinutes": { "type": "number" },
+        "mediaType": { "type": "string", "enum": ["markdown", "video", "audio", "document", "link", "quiz"] },
+        "markdownContent": { "type": "string", "maxLength": 20000 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "audioUrl": { "type": "string", "maxLength": 500 },
+        "externalUrl": { "type": "string", "maxLength": 500 },
+        "codeSnippet": { "type": "string", "maxLength": 8000 },
+        "codeLanguage": { "type": "string", "maxLength": 40 },
+        "attachments": { "type": "array" },
+        "quiz": { "type": "array" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "order",
+        "title",
+        "summary",
+        "durationMinutes",
+        "mediaType",
+        "markdownContent",
+        "attachments",
+        "quiz",
+        "authorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "Subreddit-style course discussion post with flair, voting score, pin state, and verified-answer flag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 3, "maxLength": 8000 },
+        "flair": { "type": "string", "enum": ["Question", "Resource", "Discussion", "TP / Assignment", "Announcement"] },
+        "pinned": { "type": "boolean" },
+        "hasVerifiedAnswer": { "type": "boolean" },
+        "voteScore": { "type": "number" },
+        "replyCount": { "type": "number" },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "authorId",
+        "authorName",
+        "authorRole",
+        "title",
+        "body",
+        "flair",
+        "pinned",
+        "hasVerifiedAnswer",
+        "voteScore",
+        "replyCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ForumReply": {
+      "title": "ForumReply",
+      "description": "Threaded reply within a course forum post supporting nesting and instructor verification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "postId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentReplyId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "voteScore": { "type": "number" },
+        "isVerifiedAnswer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "postId",
+        "parentReplyId",
+        "authorId",
+        "authorName",
+        "authorRole",
+        "body",
+        "voteScore",
+        "isVerifiedAnswer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ForumVote": {
+      "title": "ForumVote",
+      "description": "Per-user vote state for a course post or reply.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["post", "reply"] },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "value": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "targetId", "targetType", "userId", "value", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Tracks user course enrollment, completed lesson IDs, and computed progress percentage.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedLessonIds": { "type": "array" },
+        "progressPercent": { "type": "number" },
+        "lastLessonId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "enrolledAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "userId",
+        "completedLessonIds",
+        "progressPercent",
+        "status",
+        "enrolledAt",
+        "updatedAt"
+      ]
+    },
+    "PresenceLog": {
+      "title": "PresenceLog",
+      "description": "Time-of-day by day-of-week active study and interaction log powering presence heatmaps.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "maxLength": 160 },
+        "dayOfWeek": { "type": "string", "enum": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] },
+        "timeBlock": { "type": "string", "enum": ["00-04", "04-08", "08-12", "12-16", "16-20", "20-24"] },
+        "weekKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "minutes": { "type": "number" },
+        "eventCount": { "type": "number" },
+        "actionType": { "type": "string", "enum": ["lesson_view", "lesson_complete", "forum_post", "forum_reply", "study_session"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userName",
+        "courseId",
+        "courseTitle",
+        "dayOfWeek",
+        "timeBlock",
+        "weekKey",
+        "minutes",
+        "eventCount",
+        "actionType",
+        "createdAt"
+      ]
+    },
+    "PlatformMeta": {
+      "title": "PlatformMeta",
+      "description": "Idempotent catalog seeding sentinel document.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCount": { "type": "number" },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "courseCount", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user profile documents with PII email and authoritative RBAC role."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public PII-free user profiles for instructor bios, learner directories, and forum authorship."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Course catalog entries with knowledge level badges and enrollment metrics."
+    },
+    "/courses/{courseId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Multi-media course lessons with markdown, video/audio, local uploaded attachments, and quick-check quizzes."
+    },
+    "/courses/{courseId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/ForumPost" },
+      "description": "Subreddit-style course discussion threads with flairs, voting, pinning, and verification state."
+    },
+    "/courses/{courseId}/posts/{postId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/ForumReply" },
+      "description": "Nested replies under a course forum post."
+    },
+    "/courses/{courseId}/votes/{voteId}": {
+      "schema": { "$ref": "#/entities/ForumVote" },
+      "description": "Per-user vote records for course posts and replies."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "User course enrollments and completed lesson tracking."
+    },
+    "/presence_logs/{logId}": {
+      "schema": { "$ref": "#/entities/PresenceLog" },
+      "description": "Time-of-day by day-of-week active study logs for learner and cohort heatmaps."
+    },
+    "/platform_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/PlatformMeta" },
+      "description": "Platform metadata sentinel preventing duplicate catalog seeding."
+    }
+  }
+}
